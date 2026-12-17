@@ -61,7 +61,7 @@ async def food_search(
     platforms: list[str] | None = None,
     lat: float | None = None,
     lon: float | None = None,
-    vegetarian_required: bool = True,
+    vegetarian_required: bool = False,
     max_eta_minutes: int | None = None,
     limit: int = 10,
 ) -> dict[str, Any]:

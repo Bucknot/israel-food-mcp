@@ -193,7 +193,7 @@ class PreferenceStore:
     def score_venues(
         self,
         venues: list[Venue],
-        vegetarian_required: bool = True,
+        vegetarian_required: bool = False,
         max_eta_minutes: int | None = None,
     ) -> list[Venue]:
         """Deterministically score & rank venues using rating, ETA, fee, dietary fit, and household prefs."""
@@ -279,7 +279,7 @@ class PreferenceStore:
                 venue.veg_friendly = False
                 if vegetarian_required:
                     score -= 22.0
-                    reasons.append("ממוקד בשר (לבדוק אופציות לאלה)")
+                    reasons.append("ממוקד בשר")
             else:
                 venue.veg_friendly = None
 
